@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b16">
+  <title>ESAY TRANSFER</title>
+  <style>
+    :root{--bg:#071b16;--panel:#102820;--panel2:#16352b;--line:#285044;--green:#28d69a;--mint:#a7f3d0;--text:#f3fff9;--muted:#a8c4b8;--danger:#ff8c8c}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#164333 0,#071b16 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.7px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#37e6a6,#087a58);display:grid;place-items:center;color:#05251a;font-size:22px;font-weight:900;box-shadow:0 8px 24px #0005}
+    .tag{font-size:12px;color:var(--mint);border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+    .notice{background:#352b12;border:1px solid #79602a;color:#ffe8a3;padding:12px 14px;border-radius:13px;margin-bottom:18px;font-size:13px}
+    .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;margin-bottom:16px}.balance,.quick,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 35px #0002}
+    .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.amount{font-size:clamp(32px,7vw,48px);font-weight:850;margin:7px 0 3px}.sub{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button,.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#05251a;font-weight:800;cursor:pointer;font-size:14px}button.secondary{background:#21483a;color:var(--text);border:1px solid #376655}button:active{transform:scale(.98)}
+    .quick{display:flex;flex-direction:column;justify-content:center;gap:9px}.quick strong{font-size:22px}.quick span{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel h2{font-size:17px;margin:0 0 15px}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+    input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#091e17;color:var(--text);outline:none;font:inherit}input:focus,select:focus{border-color:var(--green)}
+    .full{width:100%;margin-top:5px}.tabs{display:flex;gap:8px;margin:18px 0}.tab{background:#102820;color:var(--muted);border:1px solid var(--line);padding:9px 14px}.tab.active{background:var(--green);color:#05251a;border-color:var(--green)}
+    .history{margin-top:16px}.empty{text-align:center;color:var(--muted);padding:20px 8px}.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item small{display:block;color:var(--muted)}.positive{color:var(--mint)}.negative{color:#ffaaaa}
+    .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+    @media(max-width:680px){.hero,.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 35px}.balance,.quick,.panel{padding:17px}.top{margin-bottom:18px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">E</div><div>ESAY TRANSFER<div class="sub">Your wallet dashboard</div></div></div>
+      <div class="tag">DEMO UI</div>
+    </header>
+
+    <div class="notice"><b>Important:</b> Yeh abhi sirf HTML demo hai. Is mein real paisay transfer nahi hote, deposit/withdraw request owner ko nahi jati, aur data sirf isi browser/device mein rehta hai. Real users aur secure admin panel ke liye backend + database + HTTPS hosting zaroori hai.</div>
+
+    <section class="hero">
+      <div class="balance">
+        <div class="eyebrow">Demo wallet balance</div>
+        <div class="amount" id="balance">Rs. 0.00</div>
+        <div class="sub">PKR · Demo balance only</div>
+        <div class="actions">
+          <button onclick="showPanel('deposit')">＋ Deposit request</button>
+          <button class="secondary" onclick="showPanel('withdraw')">－ Withdraw request</button>
+        </div>
+      </div>
+      <div class="quick">
+        <span>Account status</span><strong id="accountStatus">Not signed in</strong>
+        <span id="userLabel">Create a demo account to preview the dashboard.</span>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" id="tab-account" onclick="showPanel('account')">Account</button>
+      <button class="tab" id="tab-deposit" onclick="showPanel('deposit')">Deposit</button>
+      <button class="tab" id="tab-withdraw" onclick="showPanel('withdraw')">Withdraw</button>
+    </nav>
+
+    <section class="grid">
+      <div class="panel" id="accountPanel">
+        <h2>Create demo account / Sign in</h2>
+        <form id="accountForm">
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" placeholder="Your name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+          <div class="field"><label for="password">Password (demo only)</label><input id="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required></div>
+          <button class="full" type="submit">Continue in demo</button>
+        </form>
+        <p class="sub">Demo password browser mein save nahi hota. Is form se real account create nahi hota.</p>
+      </div>
+
+      <div class="panel" id="requestPanel">
+        <h2 id="requestTitle">Deposit request</h2>
+        <form id="requestForm">
+          <div class="field"><label for="kind">Request type</label><select id="kind"><option value="Deposit">Deposit</option><option value="Withdrawal">Withdrawal</option></select></div>
+          <div class="field"><label for="method">Payment method</label><select id="method"><option>Easypaisa</option><option>JazzCash</option><option>Bank Transfer</option></select></div>
+          <div class="field"><label for="amount">Amount (PKR)</label><input id="amount" type="number" min="16" step="1" placeholder="Minimum Rs. 16" required></div>
+          <div class="field"><label for="reference">Transaction ID / Account details</label><input id="reference" placeholder="Enter reference or account details" required></div>
+          <button class="full" type="submit">Save demo request</button>
+        </form>
+        <p class="sub">Request sirf is device ki demo history mein save hogi.</p>
+      </div>
+    </section>
+
+    <section class="panel history">
+      <h2>Recent activity</h2>
+      <div id="history"><div class="empty">Abhi koi demo request nahi hai.</div></div>
+    </section>
+    <div class="footer">© <span id="year"></span> ESAY TRANSFER · Demo frontend</div>
+  </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let user = null;
+  let requests = [];
+  let balance = 0;
+  $('year').textContent = new Date().getFullYear();
+
+  function showPanel(which) {
+    $('kind').value = which === 'withdraw' ? 'Withdrawal' : 'Deposit';
+    $('requestTitle').textContent = which === 'withdraw' ? 'Withdrawal request' : 'Deposit request';
+    ['account','deposit','withdraw'].forEach(t => $('tab-'+t).classList.toggle('active', t===which));
+    if (which === 'account') $('accountPanel').scrollIntoView({behavior:'smooth',block:'center'});
+    else $('requestPanel').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  window.showPanel = showPanel;
+
+  function render() {
+    $('balance').textContent = 'Rs. ' + balance.toFixed(2);
+    $('accountStatus').textContent = user ? 'Demo account active' : 'Not signed in';
+    $('userLabel').textContent = user ? user.name + ' · ' + user.email : 'Create a demo account to preview the dashboard.';
+    const host = $('history');
+    if (!requests.length) { host.innerHTML = '<div class="empty">Abhi koi demo request nahi hai.</div>'; return; }
+    host.innerHTML = requests.map(r => `<div class="item"><div><b>${r.type} · ${r.method}</b><small>${r.reference.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</small><small>${r.date} · Demo only</small></div><b class="${r.type==='Deposit'?'positive':'negative'}">Rs. ${r.amount.toFixed(2)}</b></div>`).join('');
+  }
+  $('accountForm').addEventListener('submit', e => {
+    e.preventDefault();
+    user = {name:$('fullName').value.trim(),email:$('email').value.trim()};
+    $('password').value = '';
+    render();
+    alert('Demo account ready. Yeh real signup nahi hai.');
+  });
+  $('kind').addEventListener('change', () => $('requestTitle').textContent = $('kind').value + ' request');
+  $('requestForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!user) { alert('Pehle demo account create karein.'); showPanel('account'); return; }
+    const amount = Number($('amount').value);
+    if (!Number.isFinite(amount) || amount < 16) { alert('Minimum amount Rs. 16 hai.'); return; }
+    requests.unshift({type:$('kind').value,method:$('method').value,amount,reference:$('reference').value.trim(),date:new Date().toLocaleString()});
+    $('amount').value=''; $('reference').value='';
+    render();
+    alert('Demo request save ho gayi. Owner ko send nahi hui.');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
